@@ -1,0 +1,29 @@
+<!DOCTYPE hibernate-configuration SYSTEM "hibernate-configuration-3.0.dtd">
+
+<hibernate-configuration>
+    <session-factory>
+        <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+        <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/skill_tracker</property>
+        <property name="hibernate.connection.username">kumud</property>
+        <property name="hibernate.connection.password">maggo121</property>
+        <property name="hibernate.dialect">org.hibernate.dialect.MySQL8Dialect</property>
+        <property name="hibernate.hbm2ddl.auto">update</property>
+        <property name="show_sql">true</property>
+        <property name="format_sql">false</property>
+        
+        <property name="hibernate.c3p0.min_size">5</property>
+		<property name="hibernate.c3p0.max_size">20</property>
+		<property name="hibernate.c3p0.timeout">300</property>
+		<property name="hibernate.c3p0.max_statements">50</property>
+        
+        
+        <mapping class="model.User"/>
+        <mapping class="model.Skill"/>
+        <mapping class="model.Progress"/>
+        <mapping class="model.PasswordResetToken"/>
+        <mapping class="model.ContactMessage"/>
+        <mapping class="model.UserActivity"/>
+        
+  <mapping class="model.ProgressHistory"/> 
+    </session-factory>
+</hibernate-configuration>
